@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandHome - Contact</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"rel="stylesheet"/>
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+<style>
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background:#0a0a0a;
+  color:#fff;
+}
+/* Navbar styles */
+    .navbar {
+      background-color: black; /* زرد */
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      color: #FFC107;
+      font-weight: bold;
+      font-size: 1.8rem;
+    }
+
+    .navbar-nav .nav-link {
+      color: #FFC107;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.2s;
+      margin-right: 0.5rem;
+      margin-left: 0.5rem;
+    }
+
+    /* هاور کردن لینک‌ها */
+    .navbar-nav .nav-link:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* لینک فعال */
+    .navbar-nav .nav-link.active {
+      color: #FFC107;
+      background-color: #FFC107;
+      border-radius: 5px;
+      color: #000 !important;
+    }
+
+    /* برگر منو */
+    .navbar-toggler {
+      border-color: #FFC107;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%280,0,0,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* برای فاصله از بالای صفحه */
+    main {
+      padding-top: 80px;
+    }
+
+    @media (max-width: 992px) {
+      .navbar-nav .nav-link {
+        margin: 0.5rem 0;
+      }
+    }
+.hero {
+  height: 50vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  background:url('contact-hero.jpg') center/cover no-repeat;
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.6);
+  animation: glow 15s infinite alternate;
+}
+.hero-content {
+   position:relative; 
+   z-index:2; 
+}
+.hero-content h1 {
+   font-size:3rem; 
+   color:#FFD700; 
+   font-weight:700; 
+   text-shadow:0 0 25px #FFD700; 
+   opacity:0; 
+   transform:translateY(20px); 
+   animation:fadeUp 1s forwards 0.5s; 
+}
+.hero-content p { 
+  color:#fff9; 
+  font-size:1.2rem; 
+  margin-top:0.5rem; 
+  opacity:0; 
+  transform:translateY(20px); 
+  animation:fadeUp 1s forwards 1s; 
+}
+@keyframes fadeUp{to{opacity:1; transform:translateY(0);}}
+@keyframes glow{0%{background:rgba(0,0,0,0.6);}50%{background:rgba(0,0,0,0.4);}100%{background:rgba(0,0,0,0.6);}}
+.contact-section { 
+  padding:5rem 1rem;
+}
+.contact-form { 
+  background:#111; 
+  padding:3rem; 
+  border-radius:25px; 
+  box-shadow:0 0 30px #FFD70040;
+}
+.contact-form .form-floating input, .contact-form .form-floating textarea {
+  background:#0a0a0a;
+  border:1px solid #FFD700;
+  color:#fff;
+  border-radius:12px;
+  transition:.3s;
+}
+.contact-form .form-floating input:focus, .contact-form .form-floating textarea:focus {
+  border-color:#fff;
+  box-shadow:0 0 15px #FFD70050;
+}
+.contact-form .btn {
+  background:#FFD700;
+  color:#000;
+  font-weight:700;
+  border-radius:50px;
+  padding:0.7rem 2rem;
+  border:none;
+  transition:.3s;
+}
+.contact-form .btn:hover { 
+  background:#fff; 
+  color:#000; 
+}
+.contact-info { 
+  margin-top:3rem; 
+}
+.info-box { 
+  background:#111; 
+  padding:2rem; 
+  border-radius:20px; 
+  text-align:center; 
+  box-shadow:0 0 20px #FFD70020; 
+  margin-bottom:2rem; 
+  transition:.3s; 
+}
+.info-box:hover { 
+  box-shadow:0 0 30px #FFD70050; 
+}
+.info-box i { 
+  font-size:2rem; 
+  color:#FFD700; 
+  margin-bottom:1rem; 
+}
+.cta-contact { 
+  text-align:center; 
+  background:#FFD700; 
+  color:#000; 
+  padding:4rem 2rem; 
+  border-radius:50px 10px 50px 10px; 
+  margin:5rem 1rem; 
+}
+.cta-contact .btn { 
+  padding:0.7rem 2rem; 
+  border-radius:50px; 
+  font-weight:700; 
+  background:#000;
+ color:#FFD700; 
+ border:none; 
+ transition:.3s; 
+}
+.cta-contact .btn:hover {
+   background:#fff; 
+   color:#000; 
+}
+footer {
+      background-color: black;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 0;
+}
+  #btn-back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: none;
+  border: none;
+  outline: none;
+  background-color: #ebc908; 
+  color: black;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 100%;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+#btn-back-to-top:hover {
+  background-color: #ebc908; 
+}
+.Link{
+    text-align: center;
+    background-color: #ebc908 ;
+    padding: 60px;
+    color: black;
+}
+  .Link .link i{
+   padding: 5px;
+   font-size: 40px;
+   color:  black;
+   margin: 5px;
+   text-align: center;
+}
+  .Link .link .i:hover{
+  color: green;
+}
+  .Link .link .ii:hover{
+  color: rgb(236, 15, 236);
+}
+  .Link .link .iiii:hover{
+  color: rgb(19, 119, 250);
+}
+  .Link .link .iiiii:hover{
+  color: red;
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light shadow">
+  <div class="container">
+    <a class="navbar-brand" href="#">BrandHome</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link " href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tow.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="three.html">Service</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="four.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="five.html">Project</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="six.html">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="seven.html">FAQ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="eight.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!--1sec-->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Contact Us</h1>
+    <p>Have questions? We’d love to hear from you!</p>
+  </div>
+</section>
+<!--2sec-->
+<section class="contact-section container">
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="contact-form">
+        <h2 class="text-center mb-4" style="color:#FFD700;">Get In Touch</h2>
+        <form>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="name" placeholder="Your Name">
+                <label for="name">Your Name</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input type="email" class="form-control" id="email" placeholder="Your Email">
+                <label for="email">Your Email</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-floating">
+                <input type="text" class="form-control" id="subject" placeholder="Subject">
+                <label for="subject">Subject</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="form-floating">
+                <textarea class="form-control" id="message" placeholder="Your Message" style="height:150px;"></textarea>
+                <label for="message">Your Message</label>
+              </div>
+            </div>
+            <div class="col-12 text-center mt-3">
+              <button type="submit" class="btn">Send Message</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="contact-info">
+        <div class="info-box">
+          <i class="fas fa-phone-alt"></i>
+          <h5>Call Us</h5>
+          <p>+123 456 7890</p>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-envelope"></i>
+          <h5>Email</h5>
+          <p>contact@brandhome.com</p>
+        </div>
+        <div class="info-box">
+          <i class="fas fa-map-marker-alt"></i>
+          <h5>Address</h5>
+          <p>123 Luxury St, City, Country</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--3sec-->
+<section class="cta-contact">
+  <h2>Ready to Transform Your Home?</h2>
+  <p>Reach out today and let’s create something amazing together!</p>
+  <button class="btn">Contact Us Now</button>
+</section>
+<!--4sec-->
+<section class="Link py-5">
+    <div class="  link">
+      <a href=""><i class="fab fa-whatsapp i"></i></a>
+      <a href=""><i class="fab fa-instagram ii"></i></a>
+      <a href=""><i class="fab fa-linkedin iiii"></i></a>
+      <a href=""><i class="fab fa-youtube iiiii"></i></a>
+    </div>
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+  </section>
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 My Website. All Rights Reserved.</p>
+    </footer>
+  <button type="button" class="btn btn-primary btn-lg" id="btn-back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let mybutton = document.getElementById("btn-back-to-top");
+    window.onscroll = function () {
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        mybutton.style.display = "block";
+      } else {
+        mybutton.style.display = "none";
+      }
+    };
+    mybutton.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+
+<script>
+  // برای فعال شدن لینک‌ها بر اساس اسکرول
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 90;
+      if (pageYOffset >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>

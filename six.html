@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandHome - Blog</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"rel="stylesheet"/>
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+}
+/* Navbar styles */
+    .navbar {
+      background-color: black; /* زرد */
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      color: #FFC107;
+      font-weight: bold;
+      font-size: 1.8rem;
+    }
+
+    .navbar-nav .nav-link {
+      color: #FFC107;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.2s;
+      margin-right: 0.5rem;
+      margin-left: 0.5rem;
+    }
+
+    /* هاور کردن لینک‌ها */
+    .navbar-nav .nav-link:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* لینک فعال */
+    .navbar-nav .nav-link.active {
+      color: #FFC107;
+      background-color: #FFC107;
+      border-radius: 5px;
+      color: #000 !important;
+    }
+
+    /* برگر منو */
+    .navbar-toggler {
+      border-color: #FFC107;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%280,0,0,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* برای فاصله از بالای صفحه */
+    main {
+      padding-top: 80px;
+    }
+
+    @media (max-width: 992px) {
+      .navbar-nav .nav-link {
+        margin: 0.5rem 0;
+      }
+    }
+.hero {
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: url('blog-hero.jpg') center/cover no-repeat;
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  background: rgba(0,0,0,0.6);
+  animation: glow 15s infinite alternate;
+}
+.hero-content {
+  position: relative;
+  z-index:2;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  color: #FFD700;
+  font-weight: 700;
+  text-shadow: 0 0 25px #FFD700;
+  opacity:0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards 0.5s;
+}
+.hero-content p {
+  color: #fff9;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  opacity:0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards 1s;
+}
+@keyframes fadeUp { to { opacity:1; transform:translateY(0);} }
+@keyframes glow { 0%{background:rgba(0,0,0,0.6);}50%{background:rgba(0,0,0,0.4);}100%{background:rgba(0,0,0,0.6);} }
+.flip-card {
+  background-color: transparent;
+  perspective: 1000px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner,
+.flip-card.flip .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px #FFD70020;
+}
+.flip-card-front {
+  background: #FFD700;
+  color: black;
+  flex-direction: column;
+  padding: 2rem;
+}
+.flip-card-front h5 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.flip-card-front p {
+  color: rgba(3, 0, 0, 0.6);
+}
+.flip-card-back {
+  background-size: cover;
+  background-position: center;
+  transform: rotateY(180deg);
+  border: 2px solid white;
+}
+.sidebar {
+  margin-top: 2rem;
+}
+.sidebar h4 {
+  color: #FFD700;
+  margin-bottom: 1rem;
+}
+.sidebar .list-group-item {
+  background: #111;
+  color: #fff;
+  border: 1px solid #222;
+  margin-bottom: 0.5rem;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+.sidebar .list-group-item:hover {
+  background: #222;
+  border-color: #FFD700;
+  color: #FFD700;
+}
+.cta-blog {
+  text-align: center;
+  background: #FFD700;
+  color: #000;
+  padding: 4rem 2rem;
+  border-radius: 50px 10px 50px 10px;
+  margin: 5rem 1rem;
+}
+.cta-blog h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.cta-blog .btn {
+  padding: 0.7rem 2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  background: #000;
+  color: #FFD700;
+  border: none;
+  transition: .3s;
+}
+.cta-blog .btn:hover { background: #fff; color: #000; }
+footer {
+      background-color: black;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 0;
+}
+    #btn-back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: none;
+  border: none;
+  outline: none;
+  background-color: #ebc908; 
+  color: black;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 100%;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+#btn-back-to-top:hover {
+  background-color: #ebc908; 
+}
+.Link{
+    text-align: center;
+    background-color: #ebc908 ;
+    padding: 60px;
+    color: black;
+}
+  .Link .link i{
+   padding: 5px;
+   font-size: 40px;
+   color:  black;
+   margin: 5px;
+   text-align: center;
+}
+  .Link .link .i:hover{
+  color: green;
+}
+  .Link .link .ii:hover{
+  color: rgb(236, 15, 236);
+}
+  .Link .link .iiii:hover{
+  color: rgb(19, 119, 250);
+}
+  .Link .link .iiiii:hover{
+  color: red;
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light shadow">
+  <div class="container">
+    <a class="navbar-brand" href="#">BrandHome</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link " href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tow.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="three.html">Service</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="four.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="five.html">Project</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="six.html">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="seven.html">FAQ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="eight.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!--1sec-->
+<section class="hero">
+    <div class="hero-content">
+      <h1>Our Blog</h1>
+      <p>Explore the latest updates, tips, and inspiration for home design</p>
+    </div>
+  </section>
+  <!--2sec-->
+ <section>
+  <div class="container blog-container">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="flip-card" onclick="this.classList.toggle('flip')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <h5>Modern Home Design Tips</h5>
+                  <p>Discover top trends in black & gold luxury home design.</p>
+                </div>
+                <div class="flip-card-back" style="background-image:url('photos/WhatsApp Image 2025-11-12 at 11.39.17_781b9093.jpg');"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="flip-card" onclick="this.classList.toggle('flip')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <h5>Transform Your Living Room</h5>
+                  <p>Make your living space elegant and functional.</p>
+                </div>
+                <div class="flip-card-back" style="background-image:url('photos/WhatsApp Image 2025-11-12 at 11.48.43_ded407a4.jpg');"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="flip-card" onclick="this.classList.toggle('flip')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <h5>Luxury Furniture Ideas</h5>
+                  <p>Bring sophistication to your home with golden accents.</p>
+                </div>
+                <div class="flip-card-back" style="background-image:url('photos/rrr.jpg');"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="flip-card" onclick="this.classList.toggle('flip')">
+              <div class="flip-card-inner">
+                <div class="flip-card-front">
+                  <h5>Decor Tips for Black & Gold Theme</h5>
+                  <p>Create a stunning contrast in your interiors.</p>
+                </div>
+                <div class="flip-card-back" style="background-image:url('photos/WhatsApp Image 2025-11-12 at 11.39.18_3f92f989.jpg');"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 sidebar">
+        <h4>Categories</h4>
+        <ul class="list-group">
+          <li class="list-group-item">Home Design</li>
+          <li class="list-group-item">Renovation</li>
+          <li class="list-group-item">Furniture</li>
+          <li class="list-group-item">Decor</li>
+        </ul>
+        <h4 class="mt-4">Recent Posts</h4>
+        <ul class="list-group">
+          <li class="list-group-item">Modern Home Design Tips</li>
+          <li class="list-group-item">Luxury Furniture Ideas</li>
+          <li class="list-group-item">Decor Tips for Black & Gold Theme</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+ </section>
+  <!--3sec-->
+  <section class="cta-blog">
+    <h2>Want More Inspiration?</h2>
+    <p>Subscribe to our newsletter and get the latest updates on home design trends.</p>
+    <button class="btn">Subscribe Now</button>
+  </section>
+<!--4sec-->
+<section class="Link py-5">
+    <div class="  link">
+      <a href=""><i class="fab fa-whatsapp i"></i></a>
+      <a href=""><i class="fab fa-instagram ii"></i></a>
+      <a href=""><i class="fab fa-linkedin iiii"></i></a>
+      <a href=""><i class="fab fa-youtube iiiii"></i></a>
+    </div>
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+  </section>
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 My Website. All Rights Reserved.</p>
+    </footer>
+  <button type="button" class="btn btn-primary btn-lg" id="btn-back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let mybutton = document.getElementById("btn-back-to-top");
+    window.onscroll = function () {
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        mybutton.style.display = "block";
+      } else {
+        mybutton.style.display = "none";
+      }
+    };
+    mybutton.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

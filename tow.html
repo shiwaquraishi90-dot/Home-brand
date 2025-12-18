@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Unique Design</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <style>
+  body{
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+/* Navbar styles */
+    .navbar {
+      background-color: black; /* زرد */
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      color: #FFC107;
+      font-weight: bold;
+      font-size: 1.8rem;
+    }
+
+    .navbar-nav .nav-link {
+      color: #FFC107;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.2s;
+      margin-right: 0.5rem;
+      margin-left: 0.5rem;
+    }
+
+    /* هاور کردن لینک‌ها */
+    .navbar-nav .nav-link:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* لینک فعال */
+    .navbar-nav .nav-link.active {
+      color: #FFC107;
+      background-color: #FFC107;
+      border-radius: 5px;
+      color: #000 !important;
+    }
+
+    /* برگر منو */
+    .navbar-toggler {
+      border-color: #FFC107;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%280,0,0,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* برای فاصله از بالای صفحه */
+    main {
+      padding-top: 80px;
+    }
+
+    @media (max-width: 992px) {
+      .navbar-nav .nav-link {
+        margin: 0.5rem 0;
+      }
+    }
+  .hero{
+  position: relative;
+  height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: url('your-about-hero.jpg') center/cover no-repeat;
+}
+  .hero::before{
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+  .hero-text{
+   position: relative;
+   text-align: center;
+   z-index: 2;
+}
+  .hero-text h1{
+  font-size: 4rem;
+  color: #FFD700;
+  animation: fadeInDown 1s ease forwards;
+  opacity: 0;
+}
+  .hero-text p{
+  font-size: 1.5rem;
+  color: #fff;
+  animation: fadeInUp 1s ease 0.5s forwards;
+  opacity: 0;
+}
+  @keyframes fadeInDown {
+  0% { transform: translateY(-50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+  @keyframes fadeInUp {
+  0% { transform: translateY(50px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+  .line{
+  position: absolute;
+  width: 3px;
+  height: 100%;
+  background: #FFD700;
+  top: 0;
+  animation: moveLine 5s linear infinite;
+  opacity: 0.3;
+}
+  .line:nth-child(1){ left: 10%; animation-delay: 0s; }
+  .line:nth-child(2){ left: 30%; animation-delay: 1s; }
+  .line:nth-child(3){ left: 50%; animation-delay: 2s; }
+  .line:nth-child(4){ left: 70%; animation-delay: 3s; }
+  .line:nth-child(5){ left: 90%; animation-delay: 4s; }
+  @keyframes moveLine{
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+  .story{
+  position: relative;
+  padding: 5rem 2rem;
+  background-color: #111;
+  clip-path: polygon(0 0, 100% 5%, 100% 95%, 0% 100%);
+}
+  .story h2{
+  text-align: center;
+  color: #FFD700;
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+}
+  .story p{
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+  .team{
+  padding: 5rem 2rem;
+  background-color: #000;
+}
+  .team h2{
+  color: #FFD700;
+  text-align: center;
+  margin-bottom: 4rem;
+}
+  .team-cards{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+   gap: 2rem;
+}
+  .team-card{
+  background-color: #111;
+  width: 220px;
+  border-radius: 20px;
+  text-align: center;
+  padding: 2rem 1rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+  .team-card:hover{
+  transform: translateY(-15px) rotate(-2deg);
+  box-shadow: 0 10px 20px rgba(255,215,0,0.5);
+}
+    .team-card img {
+      width: 100px;
+      border-radius: 100%;
+      margin-bottom: 1rem;
+      border: 3px solid #FFD700;
+}
+  .team-card h5 {
+  color: #FFD700;
+  margin-bottom: 0.5rem;
+}
+  .team-card p{
+  font-size: 0.9rem;
+  color: #ccc;
+}
+  .mission{
+  background-color: #FFD700;
+  color: #000;
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 100%);
+  padding: 5rem 2rem;
+  text-align: center;
+}
+  .mission h2{
+  font-size: 2.5rem;
+   margin-bottom: 2rem;
+}
+  .mission p{
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+  .btn-custom{
+  background-color: #000;
+  color: #FFD700;
+  border-radius: 50px;
+  padding: 0.7rem 2rem;
+  font-weight: bold;
+  transition: 0.3s;
+  margin-top: 2rem;
+}
+  .btn-custom:hover{
+  background-color: #fff;
+  color: #000;
+  text-decoration: none;
+}
+   @media(max-width: 768px){
+  .hero{
+  height: 60vh;
+}
+  .hero-text h1{
+  font-size: 2.5rem;
+}
+  .hero-text p{
+  font-size: 1rem;
+}
+}
+  footer{
+      background-color: black;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 0;
+}
+  #btn-back-to-top{
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: none;
+  border: none;
+  outline: none;
+  background-color: #ebc908; 
+  color: black;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 100%;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+  #btn-back-to-top:hover{
+  background-color: #ebc908; 
+}
+.Link{
+    text-align: center;
+    background-color: #ebc908 ;
+    padding: 60px;
+    color: black;
+}
+  .Link .link i{
+   padding: 5px;
+   font-size: 40px;
+   color:  black;
+   margin: 5px;
+   text-align: center;
+}
+  .Link .link .i:hover{
+  color: green;
+}
+  .Link .link .ii:hover{
+  color: rgb(236, 15, 236);
+}
+  .Link .link .iiii:hover{
+  color: rgb(19, 119, 250);
+}
+  .Link .link .iiiii:hover{
+  color: red;
+}
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+ <nav class="navbar navbar-expand-lg navbar-light shadow">
+  <div class="container">
+    <a class="navbar-brand" href="#">BrandHome</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link " href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="tow.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="three.html">Service</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="four.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="five.html">Project</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="six.html">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="seven.html">FAQ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="eight.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <!--1Sec-->
+  <section class="hero">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="hero-text">
+      <h1>We Build <span>Dream Homes</span></h1>
+      <p>Bold, modern designs that leave a lasting impression.</p>
+      <a href="#" class="btn-custom">Contact Us</a>
+    </div>
+  </section>
+  <!--2Sec-->
+  <section class="story">
+    <h2>Our Story</h2>
+    <p>Founded with the mission to redefine home design, our brand combines creativity, style, and innovation. Each project is a unique blend of functionality and aesthetics, creating spaces that inspire and delight.</p>
+    <p>We believe that every home should reflect the personality of its owner while providing comfort, elegance, and sophistication. Our expert team brings this vision to life with precision and passion.</p>
+  </section>
+  <!--3Sec-->
+  <section class="team">
+    <h2>Meet Our Team</h2>
+    <div class="team-cards">
+      <div class="team-card">
+        <img src="photos/WhatsApp Image 2025-11-13 at 18.35.12_2c4538d9.jpg" alt="Team Member">
+        <h5>Alice Smith</h5>
+        <p>Lead Designer</p>
+      </div>
+      <div class="team-card">
+        <img src="photos/WhatsApp Image 2025-11-13 at 18.35.11_f0a9b681.jpg" alt="Team Member">
+        <h5>John Doe</h5>
+        <p>Project Manager</p>
+      </div>
+      <div class="team-card">
+        <img src="photos/WhatsApp Image 2025-11-13 at 18.35.12_a5fa6dc2.jpg" alt="Team Member">
+        <h5>Emma Johnson</h5>
+        <p>Interior Designer</p>
+      </div>
+      <div class="team-card">
+        <img src="photos/WhatsApp Image 2025-11-13 at 18.35.11_77cd71e5.jpg" alt="Team Member">
+        <h5>Michael Lee</h5>
+        <p>Architect</p>
+      </div>
+    </div>
+  </section>
+  <!--4Sec-->
+  <section class="mission">
+    <h2>Our Mission</h2>
+    <p>To create inspiring, luxurious, and functional spaces that tell a story. Every home we design is a statement of style, creativity, and elegance.</p>
+  </section>
+  <!--5sec-->
+  <section class="Link py-5">
+    <div class="  link">
+      <a href=""><i class="fab fa-whatsapp i"></i></a>
+      <a href=""><i class="fab fa-instagram ii"></i></a>
+      <a href=""><i class="fab fa-linkedin iiii"></i></a>
+      <a href=""><i class="fab fa-youtube iiiii"></i></a>
+    </div>
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+  </footer>
+  <button type="button" class="btn btn-primary btn-lg" id="btn-back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let mybutton = document.getElementById("btn-back-to-top");
+    window.onscroll = function () {
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        mybutton.style.display = "block";
+      } else {
+        mybutton.style.display = "none";
+      }
+    };
+    mybutton.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

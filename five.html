@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandHome - Projects</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"rel="stylesheet"/>
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+}
+/* Navbar styles */
+    .navbar {
+      background-color: black; /* زرد */
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      color: #FFC107;
+      font-weight: bold;
+      font-size: 1.8rem;
+    }
+
+    .navbar-nav .nav-link {
+      color: #FFC107;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.2s;
+      margin-right: 0.5rem;
+      margin-left: 0.5rem;
+    }
+
+    /* هاور کردن لینک‌ها */
+    .navbar-nav .nav-link:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* لینک فعال */
+    .navbar-nav .nav-link.active {
+      color: #FFC107;
+      background-color: #FFC107;
+      border-radius: 5px;
+      color: #000 !important;
+    }
+
+    /* برگر منو */
+    .navbar-toggler {
+      border-color: #FFC107;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%280,0,0,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* برای فاصله از بالای صفحه */
+    main {
+      padding-top: 80px;
+    }
+
+    @media (max-width: 992px) {
+      .navbar-nav .nav-link {
+        margin: 0.5rem 0;
+      }
+    }
+.hero {
+  height: 80vh;
+  background: url('photos/nc.jpg') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  animation: heroGlow 15s infinite alternate;
+}
+@keyframes heroGlow {
+  0% { background: rgba(0,0,0,0.5); }
+  50% { background: rgba(0,0,0,0.4); }
+  100% { background: rgba(0,0,0,0.5); }
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-content h1 {
+  font-size: 4rem;
+  color: #FFD700;
+  font-weight: 700;
+  text-shadow: 0 0 20px #FFD700;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards 0.5s;
+}
+.hero-content p {
+  font-size: 1.3rem;
+  color: #fff9;
+  margin-top: 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards 1s;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.project-section {
+  padding: 5rem 1rem;
+}
+.project-section h2 {
+  text-align: center;
+  color: #FFD700;
+  margin-bottom: 3rem;
+  font-weight: 700;
+}
+.project-card {
+  background: #111;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px #FFD70020;
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+.project-card img {
+  width: 100%;
+  display: block;
+  transition: transform 0.5s;
+}
+.project-card:hover img {
+  transform: scale(1.05);
+}
+.project-card:hover {
+  box-shadow: 0 0 35px #FFD70050;
+}
+.project-info {
+  padding: 1rem;
+  text-align: center;
+}
+.project-info h5 {
+  color: #FFD700;
+  margin-bottom: 0.3rem;
+}
+.project-info p {
+  color: #fff9;
+  font-size: 0.9rem;
+}
+.feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  margin: 5rem 0;
+}
+.feature .text {
+  flex:1;
+  min-width: 300px;
+}
+.feature .text h3 {
+  color: #FFD700;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.feature .text p {
+  color: #fff9;
+  line-height: 1.7;
+}
+.feature img {
+  flex:1;
+  min-width: 300px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px #FFD70040;
+  transition: transform 0.5s;
+}
+.feature img:hover {
+  transform: scale(1.05);
+}
+.cta {
+  text-align: center;
+  background: #FFD700;
+  color: #000;
+  padding: 5rem 2rem;
+  border-radius: 30px;
+  margin: 5rem 2rem;
+}
+.cta h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.cta .btn {
+  padding: 0.7rem 2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  background: #000;
+  color: #FFD700;
+  border: none;
+  transition: 0.3s;
+}
+.cta .btn:hover {
+  background: #fff;
+  color: #000;
+}
+footer {
+      background-color: black;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 0;
+}
+    #btn-back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: none;
+  border: none;
+  outline: none;
+  background-color: #ebc908; 
+  color: black;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 100%;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+#btn-back-to-top:hover {
+  background-color: #ebc908; 
+}
+.Link{
+    text-align: center;
+    background-color: #ebc908 ;
+    padding: 60px;
+    color: black;
+}
+  .Link .link i{
+   padding: 5px;
+   font-size: 40px;
+   color:  black;
+   margin: 5px;
+   text-align: center;
+}
+  .Link .link .i:hover{
+  color: green;
+}
+  .Link .link .ii:hover{
+  color: rgb(236, 15, 236);
+}
+  .Link .link .iiii:hover{
+  color: rgb(19, 119, 250);
+}
+  .Link .link .iiiii:hover{
+  color: red;
+}
+</style>
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light shadow">
+  <div class="container">
+    <a class="navbar-brand" href="#">BrandHome</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link " href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tow.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="three.html">Service</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="four.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="five.html">Project</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="six.html">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="seven.html">FAQ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="eight.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!--1sec-->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Our Exclusive Projects</h1>
+    <p>Luxury designs with subtle animations and golden accents</p>
+  </div>
+</section>
+<!--2sec-->
+<section class="project-section container">
+  <h2>Featured Projects</h2>
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="project-card">
+        <img src="photos/h.jpg" alt="">
+        <div class="project-info">
+          <h5>Golden Horizon</h5>
+          <p>Luxury living with golden highlights</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="project-card">
+        <img src="photos/WhatsApp Image 2025-11-13 at 17.18.35_f3885181.jpg" alt="">
+        <div class="project-info">
+          <h5>Elegant Nook</h5>
+          <p>Soft geometry and subtle glow</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="project-card">
+        <img src="photos/.jpg" alt="">
+        <div class="project-info">
+          <h5>Refined Workspace</h5>
+          <p>Modern minimalism with gold accents</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--3Sec-->
+<section class="feature container">
+  <div class="text">
+    <h3>Design With Elegance</h3>
+    <p>Each project is carefully crafted with golden accents and smooth shapes. Luxury should feel effortless and timeless.</p>
+  </div>
+  <img src="photos/xxx.jpg" alt="">
+</section>
+<!--4sec-->
+<section class="cta">
+  <h2>Start Your Dream Project</h2>
+  <p>Let’s create a luxurious home experience together.</p>
+  <button class="btn">Start Your Project</button>
+</section>
+<!--5sec-->
+<section class="Link py-5">
+    <div class="  link">
+      <a href=""><i class="fab fa-whatsapp i"></i></a>
+      <a href=""><i class="fab fa-instagram ii"></i></a>
+      <a href=""><i class="fab fa-linkedin iiii"></i></a>
+      <a href=""><i class="fab fa-youtube iiiii"></i></a>
+    </div>
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+  </section>
+  <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 My Website. All Rights Reserved.</p>
+    </footer>
+  <button type="button" class="btn btn-primary btn-lg" id="btn-back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  let mybutton = document.getElementById("btn-back-to-top");
+  window.onscroll = function () {
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+      mybutton.style.display = "block";
+    } else {
+      mybutton.style.display = "none";
+    }
+  };
+  mybutton.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+</script>
+</body>
+</html>

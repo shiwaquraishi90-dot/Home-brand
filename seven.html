@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandHome - FAQ</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"rel="stylesheet"/>
+<link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #0a0a0a;
+  color: #fff;
+}
+/* Navbar styles */
+    .navbar {
+      background-color: black; /* زرد */
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 9999;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      color: #FFC107;
+      font-weight: bold;
+      font-size: 1.8rem;
+    }
+
+    .navbar-nav .nav-link {
+      color: #FFC107;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.2s;
+      margin-right: 0.5rem;
+      margin-left: 0.5rem;
+    }
+
+    /* هاور کردن لینک‌ها */
+    .navbar-nav .nav-link:hover {
+      color: #fff;
+      transform: scale(1.1);
+    }
+
+    /* لینک فعال */
+    .navbar-nav .nav-link.active {
+      color: #FFC107;
+      background-color: #FFC107;
+      border-radius: 5px;
+      color: #000 !important;
+    }
+
+    /* برگر منو */
+    .navbar-toggler {
+      border-color: #FFC107;
+    }
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%280,0,0,1%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+
+    /* برای فاصله از بالای صفحه */
+    main {
+      padding-top: 80px;
+    }
+
+    @media (max-width: 992px) {
+      .navbar-nav .nav-link {
+        margin: 0.5rem 0;
+      }
+    }
+.hero {
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: url('faq-hero.jpg') center/cover no-repeat;
+}
+.hero::before {
+  content:'';
+  position: absolute;
+  inset:0;
+  background: rgba(0,0,0,0.6);
+  animation: glow 15s infinite alternate;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+.hero-content h1 {
+  font-size: 3rem;
+  color: #FFD700;
+  font-weight: 700;
+  text-shadow: 0 0 25px #FFD700;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards 0.5s;
+}
+.hero-content p {
+  color: #fff9;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 1s forwards 1s;
+}
+@keyframes fadeUp { to { opacity:1; transform:translateY(0);} }
+@keyframes glow { 0%{background:rgba(0,0,0,0.6);}50%{background:rgba(0,0,0,0.4);}100%{background:rgba(0,0,0,0.6);} }
+.nav-pills .nav-link {
+  border-radius: 50px;
+  margin: 0 10px;
+  color: #fff;
+  transition: 0.3s;
+}
+.nav-pills .nav-link.active {
+  background: #FFD700;
+  color: #000;
+  box-shadow: 0 0 20px #FFD70050;
+}
+.faq-section {
+  padding: 5rem 1rem;
+}
+.faq-section h2 {
+  text-align: center;
+  color: #FFD700;
+  margin-bottom: 3rem;
+  font-weight: 700;
+}
+.accordion-button {
+  background: #111;
+  color: #FFD700;
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  box-shadow: 0 0 20px #FFD70020;
+}
+.accordion-button:not(.collapsed) {
+  background: #222;
+  color: #fff;
+  box-shadow: 0 0 25px #FFD70050;
+}
+.accordion-button::after {
+  filter: invert(1);
+}
+.accordion-body {
+  background: #0a0a0a;
+  color: #fff9;
+  border-radius: 0 0 15px 15px;
+}
+.faq-form .card input,
+.faq-form .card textarea {
+  background: #0a0a0a;
+  color: #fff;
+  border: 1px solid #FFD700;
+}
+.faq-form .card button {
+  border-radius: 50px;
+  padding: 0.7rem 2rem;
+}
+.cta-faq {
+  text-align: center;
+  background: #FFD700;
+  color: #000;
+  padding: 4rem 2rem;
+  border-radius: 50px 10px 50px 10px;
+  margin: 5rem 1rem;
+}
+.cta-faq h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.cta-faq .btn {
+  padding: 0.7rem 2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  background: #000;
+  color: #FFD700;
+  border: none;
+  transition: .3s;
+}
+.cta-faq .btn:hover { background: #fff; color: #000; }
+footer {
+      background-color: black;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 0;
+}
+    #btn-back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  display: none;
+  border: none;
+  outline: none;
+  background-color: #ebc908; 
+  color: black;
+  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 100%;
+  font-size: 20px;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+#btn-back-to-top:hover {
+  background-color: #ebc908; 
+}
+.Link{
+    text-align: center;
+    background-color: #ebc908 ;
+    padding: 60px;
+    color: black;
+}
+  .Link .link i{
+   padding: 5px;
+   font-size: 40px;
+   color:  black;
+   margin: 5px;
+   text-align: center;
+}
+  .Link .link .i:hover{
+  color: green;
+}
+  .Link .link .ii:hover{
+  color: rgb(236, 15, 236);
+}
+  .Link .link .iiii:hover{
+  color: rgb(19, 119, 250);
+}
+  .Link .link .iiiii:hover{
+  color: red;
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light shadow">
+  <div class="container">
+    <a class="navbar-brand" href="#">BrandHome</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link " href="index.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="tow.html">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="three.html">Service</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="four.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="five.html">Project</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="six.html">Blog</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link active" href="seven.html">FAQ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " href="eight.html">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!--1sec-->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Got Questions? We’ve Got Answers</h1>
+    <p>Everything you need to know about BrandHome and our services</p>
+  </div>
+</section>
+<!-- 2sec -->
+<section>
+  <div class="container mt-5">
+    <ul class="nav nav-pills justify-content-center mb-4" id="faqTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="general-tab" data-bs-toggle="pill" data-bs-target="#general" type="button" role="tab">General</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="projects-tab" data-bs-toggle="pill" data-bs-target="#projects" type="button" role="tab">Projects</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="services-tab" data-bs-toggle="pill" data-bs-target="#services" type="button" role="tab">Services</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="shop-tab" data-bs-toggle="pill" data-bs-target="#shop" type="button" role="tab">Shop</button>
+      </li>
+    </ul>
+  </div>
+  <div class="container faq-section">
+    <div class="tab-content" id="faqTabsContent">
+      <div class="tab-pane fade show active" id="general" role="tabpanel">
+        <div class="accordion" id="accordionGeneral">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="gOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGOne" aria-expanded="false">
+                What is BrandHome?
+              </button>
+            </h2>
+            <div id="collapseGOne" class="accordion-collapse collapse" data-bs-parent="#accordionGeneral">
+              <div class="accordion-body">
+                BrandHome is a modern home design brand focusing on black and golden luxury aesthetics with innovative concepts.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="gTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGTwo" aria-expanded="false">
+                How do I contact support?
+              </button>
+            </h2>
+            <div id="collapseGTwo" class="accordion-collapse collapse" data-bs-parent="#accordionGeneral">
+              <div class="accordion-body">
+                You can contact us via our Contact page or email support@brandhome.com.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="projects" role="tabpanel">
+        <div class="accordion" id="accordionProjects">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="pOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePOne" aria-expanded="false">
+                How do I start a project with BrandHome?
+              </button>
+            </h2>
+            <div id="collapsePOne" class="accordion-collapse collapse" data-bs-parent="#accordionProjects">
+              <div class="accordion-body">
+                You can submit a project inquiry via our website or book a consultation to start your dream project.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="services" role="tabpanel">
+        <div class="accordion" id="accordionServices">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="sOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSOne" aria-expanded="false">
+                What services does BrandHome provide?
+              </button>
+            </h2>
+            <div id="collapseSOne" class="accordion-collapse collapse" data-bs-parent="#accordionServices">
+              <div class="accordion-body">
+                We provide home design, renovation, 3D visualization, and consultation services tailored to your needs.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane fade" id="shop" role="tabpanel">
+        <div class="accordion" id="accordionShop">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="shOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseShOne" aria-expanded="false">
+                Can I buy furniture from BrandHome?
+              </button>
+            </h2>
+            <div id="collapseShOne" class="accordion-collapse collapse" data-bs-parent="#accordionShop">
+              <div class="accordion-body">
+                Yes! You can explore our shop page to purchase luxury furniture and accessories.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!--3sec-->
+<section class="faq-form container my-5 py-5">
+  <div class="card p-4" style="background:#111; border-radius:25px; box-shadow:0 0 30px #FFD70040;">
+    <h2 class="text-center mb-4" style="color:#FFD700;">Ask Your Question</h2>
+    <form>
+      <div class="mb-3">
+        <label for="name" class="form-label" style="color:#FFD700;">Name</label>
+        <input type="text" class="form-control" id="name" placeholder="Your Name">
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label" style="color:#FFD700;">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="Your Email">
+      </div>
+      <div class="mb-3">
+        <label for="question" class="form-label" style="color:#FFD700;">Question</label>
+        <textarea class="form-control" id="question" rows="4" placeholder="Your Question"></textarea>
+      </div>
+      <div class="text-center">
+        <button type="submit" class="btn btn-warning">Submit</button>
+      </div>
+    </form>
+  </div>
+</section>
+<!--4Sec-->
+<section class="cta-faq">
+  <h2>Still Have Questions?</h2>
+  <p>Contact us directly and our team will guide you with all the answers you need.</p>
+  <button class="btn">Ask a Question</button>
+</section>
+<!--5sec-->
+<section class="Link py-5">
+    <div class="  link">
+      <a href=""><i class="fab fa-whatsapp i"></i></a>
+      <a href=""><i class="fab fa-instagram ii"></i></a>
+      <a href=""><i class="fab fa-linkedin iiii"></i></a>
+      <a href=""><i class="fab fa-youtube iiiii"></i></a>
+    </div>
+    <p>&copy; 2025 My Website. All Rights Reserved.</p>
+  </section>
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 My Website. All Rights Reserved.</p>
+    </footer>
+  <button type="button" class="btn btn-primary btn-lg" id="btn-back-to-top">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    let mybutton = document.getElementById("btn-back-to-top");
+    window.onscroll = function () {
+      if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+        mybutton.style.display = "block";
+      } else {
+        mybutton.style.display = "none";
+      }
+    };
+    mybutton.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
